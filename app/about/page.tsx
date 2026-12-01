@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CoordinatorsGrid } from "@/components/CoordinatorsGrid";
 import { LeadershipGrid } from "@/components/LeadershipGrid";
 import { SchoolCampuses } from "@/components/SchoolCampuses";
 import { SmartImage } from "@/components/UI/SmartImage";
@@ -58,6 +59,7 @@ export default function AboutPage() {
           <LeadershipGrid />
         </div>
       </section>
+      <CoordinatorsGrid />
       <section className="section-y bg-white">
         <div className="site-container">
           <div className="section-heading"><div><p className="eyebrow">Beyond the classroom</p><h2>Space to Learn, Play, and Belong</h2></div></div>
