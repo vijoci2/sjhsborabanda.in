@@ -3,7 +3,8 @@ import { SmartImage } from "@/components/UI/SmartImage";
 type Coordinator = {
   name: string;
   role: string;
-  classes: string;
+  classes?: string;
+  joined?: string;
   qualification: string;
   experience: string;
   bio: string;
@@ -15,11 +16,11 @@ const coordinators: Coordinator[] = [
   {
     name: "V Sharada Reddy",
     photo: "/images/coordinators/v-sharada-reddy.jpg",
-    role: "Coordinator",
+    role: "Social Studies Teacher, Coordinator & Building In-Charge",
     classes: "Classes IX & X",
     qualification: "M.Sc., B.Ed.",
     experience: "24 years",
-    bio: "An experienced Social Studies teacher who makes concepts accessible through interactive teaching, practical examples and classroom management, nurturing critical thinking and values."
+    bio: "An experienced Social Studies teacher who brings discipline, dedication and strong leadership to the classroom, fostering a respectful learning environment."
   },
   {
     name: "Shahana Begum",
@@ -37,16 +38,38 @@ const coordinators: Coordinator[] = [
     classes: "Classes VII & VIII",
     qualification: "B.Com., D.Ed.",
     experience: "16 years",
+    joined: "2011",
     bio: "Experienced in teaching, classroom management and academic activities, supporting a positive environment through teamwork, communication and student-centred teaching."
   },
   {
     name: "Marupaka Jayasree",
     photo: "/images/coordinators/marupaka-jayasree.jpg",
-    role: "Coordinator",
-    classes: "UKG, Classes I, III, IV, V & VI",
+    role: "Coordinator & Building In-Charge",
+    classes: "UKG & Class I",
     qualification: "B.Ed.",
     experience: "25 years",
-    bio: "A general coordinator supporting students, teachers and parents."
+    joined: "2000",
+    bio: "A trusted mentor who brings integrity, discipline and organisation to her work, supporting admissions and student safety at dispersal."
+  },
+  {
+    name: "Nakka Geetha",
+    photo: "/images/coordinators/nakka-geetha.jpg",
+    role: "Fee Coordinator",
+    classes: "Nursery to Class X",
+    qualification: "B.A.",
+    experience: "29 years",
+    joined: "1997",
+    bio: "Manages student billing and fee records with care and precision."
+  },
+  {
+    name: "Jyothi Kumari",
+    photo: "/images/coordinators/jyothi-kumari.jpg",
+    role: "Pre-Primary Coordinator & Building In-Charge",
+    classes: "Nursery & LKG",
+    qualification: "B.Ed.",
+    experience: "36 years",
+    joined: "1992",
+    bio: "Known for her regularity, punctuality and calm approach, she patiently answers parents’ and students’ queries."
   }
 ];
 
@@ -75,9 +98,10 @@ export function CoordinatorsGrid() {
               <div className="flex flex-1 flex-col p-5">
                 <p className="eyebrow">{coordinator.role}</p>
                 <h3 className="mt-2 text-xl font-bold leading-snug text-navy">{coordinator.name}</h3>
-                <p className="mt-2 text-sm font-semibold leading-6 text-navy">{coordinator.classes}</p>
+                {coordinator.classes ? <p className="mt-2 text-sm font-semibold leading-6 text-navy">{coordinator.classes}</p> : null}
                 <p className="mt-1 text-sm leading-6 text-slate-600">{coordinator.qualification}</p>
                 <p className="mt-1 text-sm font-medium leading-6 text-slate-600">Experience: {coordinator.experience}</p>
+                {coordinator.joined ? <p className="mt-1 text-sm leading-6 text-slate-600">Joined: {coordinator.joined}</p> : null}
                 <p className="mt-3 text-sm leading-6 text-slate-600">{coordinator.bio}</p>
               </div>
             </article>
