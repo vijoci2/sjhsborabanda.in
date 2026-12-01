@@ -70,6 +70,14 @@ const coordinators: Coordinator[] = [
     experience: "36 years",
     joined: "1992",
     bio: "Known for her regularity, punctuality and calm approach, she patiently answers parents’ and students’ queries."
+  },
+  {
+    name: "Sameena Begum",
+    photo: "/images/coordinators/sameena-begum.jpg",
+    role: "Office Coordinator",
+    qualification: "M.A.",
+    experience: "3 years",
+    bio: "With three years of dedicated service, she handles administrative responsibilities efficiently. Soft-spoken and approachable, she assists parents and supports the smooth day-to-day functioning of the school office."
   }
 ];
 
