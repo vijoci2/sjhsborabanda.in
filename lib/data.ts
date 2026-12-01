@@ -67,9 +67,9 @@ export const homeCopy = {
     "Established in 1992 under the aegis of the St. Joseph's Educational Society, St. Joseph's High School has been a cornerstone of academic excellence and character building for over three decades. For 34 years, our institution has been deeply committed to transforming young minds and shaping the leaders of tomorrow.",
   heritageTitle: "Our Heritage & The Maram Joji Educational Trust",
   heritage:
-    "St. Joseph's High School operates under the visionary guidance of the educational trust named in honor of Shri Maram Joji, a revered retired Headmaster whose lifetime dedication to pedagogy earned him the prestigious Best Teacher Award in 1988.",
+    "St. Joseph's High School operates under the visionary guidance of the educational trust named in honor of Sri Maram Joji, a revered retired Headmaster, agriculturist, educationist, medical practitioner, and community leader. His dedicated service to society and lifelong commitment to education earned him the prestigious Best Teacher Award in 1988.",
   philosophy:
-    "Shri Maram Joji firmly believed that education is the ultimate source of empowerment. He championed the philosophy that knowledge is the true engine of human capability, equity, and progress.",
+    "Sri Maram Joji firmly believed that education is the ultimate source of empowerment. He championed the philosophy that knowledge is the true engine of human capability, equity, and progress.",
   foundingTitle: "Founding Administrative Framework",
   founding:
     "While our present leadership guides us into the future, we remain deeply rooted in our foundations. The strong administrative framework of our institution was meticulously structured by our former director, Late Sri Kakumanu Innaiah, Retired Bank Manager, Union Bank of India, setting a lifelong benchmark of discipline, financial integrity, and accountability that we practice to this day."
@@ -276,7 +276,7 @@ export const historyTimeline = [
     year: "1988",
     title: "A Teacher's Vision Recognized",
     description:
-      "Shri Maram Joji, a revered retired Headmaster, received the Best Teacher Award, affirming a life devoted to pedagogy and empowerment through education."
+      "Sri Maram Joji, a revered retired Headmaster, received the Best Teacher Award, affirming a life devoted to pedagogy and empowerment through education."
   },
   {
     year: "1992",
