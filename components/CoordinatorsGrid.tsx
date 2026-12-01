@@ -25,11 +25,12 @@ const coordinators: Coordinator[] = [
   {
     name: "Shahana Begum",
     photo: "/images/coordinators/shahana-begum.jpg",
-    role: "Coordinator",
+    role: "Middle School Coordinator",
     classes: "Classes V & VI",
     qualification: "Pursuing B.Ed.",
     experience: "6 years",
-    bio: "A floor coordinator linking teachers, students and parents, supporting a disciplined and supportive learning environment."
+    joined: "2023",
+    bio: "Serving St. Joseph’s High School since 2023 as Middle School Coordinator, Mrs. Shahana Begum brings strong leadership qualities combined with discipline and consistent hard work. Known for managing responsibilities with effortless ease, she provides clear direction while coordinating and guiding fellow teachers with a warm, approachable attitude. Her balanced blend of structure and friendliness fosters a supportive, productive environment across her classes and team."
   },
   {
     name: "Mrs. Tabassum Begum",
@@ -54,12 +55,12 @@ const coordinators: Coordinator[] = [
   {
     name: "Nakka Geetha",
     photo: "/images/coordinators/nakka-geetha.jpg",
-    role: "Fee Coordinator",
+    role: "Fee Collection In-Charge",
     classes: "Nursery to Class X",
     qualification: "B.A.",
     experience: "29 years",
     joined: "1997",
-    bio: "Manages student billing and fee records with care and precision."
+    bio: "Serving St. Joseph’s High School since 1997, Mrs. Geetha is praised for her unquestionable sincerity, accuracy, and tireless dedication. She manages fee collections across classes and supports parents with polite, dependable service, leaving a distinct mark of excellence on her work."
   },
   {
     name: "Jyothi Kumari",
