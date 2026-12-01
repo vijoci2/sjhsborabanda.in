@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PublicGalleryAlbums } from "@/components/CMS/PublicGallery";
 import { SectionTitle } from "@/components/UI/SectionTitle";
@@ -29,6 +30,9 @@ export default function GalleryPage() {
             title="Gallery Albums"
             description="Browse published albums. Photographs are managed through the school website CMS."
           />
+          <p className="mb-8 text-center">
+            <Link href="/facilities#school-buildings" className="button-secondary">School buildings and indoor games photos</Link>
+          </p>
           <PublicGalleryAlbums />
         </div>
       </section>
