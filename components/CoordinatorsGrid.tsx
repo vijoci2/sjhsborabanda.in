@@ -27,10 +27,10 @@ const coordinators: Coordinator[] = [
     photo: "/images/coordinators/shahana-begum.jpg",
     role: "Middle School Coordinator",
     classes: "Classes V & VI",
-    qualification: "B.Com.",
+    qualification: "B.Sc.",
     experience: "6 years",
-    joined: "2023",
-    bio: "Serving St. Joseph’s High School since 2023 as Middle School Coordinator, Mrs. Shahana Begum brings strong leadership qualities combined with discipline and consistent hard work. Known for managing responsibilities with effortless ease, she provides clear direction while coordinating and guiding fellow teachers."
+    joined: "2021",
+    bio: "Serving St. Joseph’s High School since 2021 as Middle School Coordinator, Mrs. Shahana Begum brings strong leadership qualities combined with discipline and consistent hard work. Known for managing responsibilities with effortless ease, she provides clear direction while coordinating and guiding fellow teachers."
   },
   {
     name: "Mrs. Tabassum Begum",
