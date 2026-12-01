@@ -309,15 +309,6 @@ export const leadershipTeam = [
       "As Correspondent, Maram Vijaya Prasad supports the school's administration, institutional coordination, infrastructure planning, and strategic growth with a disciplined educational vision."
   },
   {
-    name: "Kakumanu Swarna Ravali",
-    qualification: "B.Sc., B.Ed.",
-    role: "Vice Principal",
-    phone: "+91 99480 30806",
-    image: "/images/vice-principal.jpg",
-    bio:
-      "As Vice Principal, Kakumanu Swarna Ravali supports daily academic discipline, classroom coordination, student care, and parent communication with a steady focus on meaningful learning."
-  },
-  {
     name: "Kakumanu Nirmala Mary",
     qualification: "B.Sc., B.Ed.",
     role: "Principal",
@@ -325,6 +316,15 @@ export const leadershipTeam = [
     image: "/images/principal.jpg",
     bio:
       "As Principal, Kakumanu Nirmala Mary guides the school's academic operations, classroom standards, faculty coordination, and disciplined learning environment."
+  },
+  {
+    name: "Kakumanu Swarna Ravali",
+    qualification: "B.Sc., B.Ed.",
+    role: "Vice Principal",
+    phone: "+91 99480 30806",
+    image: "/images/vice-principal.jpg",
+    bio:
+      "As Vice Principal, Kakumanu Swarna Ravali supports daily academic discipline, classroom coordination, student care, and parent communication with a steady focus on meaningful learning."
   },
   {
     name: "Maram Vijoci Dev",

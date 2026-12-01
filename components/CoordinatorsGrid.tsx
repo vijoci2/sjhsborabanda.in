@@ -14,6 +14,16 @@ type Coordinator = {
 // Public profile text verified from the individual, consented coordinator forms.
 const coordinators: Coordinator[] = [
   {
+    name: "Mrs. Jyothi Kumari",
+    photo: "/images/coordinators/jyothi-kumari.jpg",
+    role: "Pre-Primary Coordinator & Building In-Charge",
+    classes: "Nursery & LKG",
+    qualification: "B.A., B.Ed.",
+    experience: "36 years",
+    joined: "1992",
+    bio: "As our senior-most educator, Mrs. Jyothi Kumari has been a pillar of St. Joseph’s High School since 1992, dedicating over three decades of service to the institution. Serving as the Pre-Primary Coordinator and Building In-Charge, she oversees our youngest learners in Nursery and LKG.\n\nKnown for her remarkable regularity, punctuality, and calm demeanor, Mrs. Jyothi Kumari creates a gentle, welcoming space that helps innocent toddlers adjust smoothly to their first school environment. She approaches every parent and student query with immense patience, making her a deeply trusted mentor to families and colleagues alike."
+  },
+  {
     name: "Mrs. V Sharada Reddy",
     photo: "/images/coordinators/v-sharada-reddy.jpg",
     role: "Social Studies Teacher, Coordinator & Building In-Charge",
@@ -21,36 +31,6 @@ const coordinators: Coordinator[] = [
     qualification: "B.A., M.Sc., B.Ed.",
     experience: "24 years",
     bio: "A cornerstone of St. Joseph's High School for 24 years, Mrs. Sharada Reddy is admired for her discipline, dedication, and strong leadership. As a Social Studies teacher, Coordinator for Classes IX & X, and Building In-Charge, she maintains high standards across the campus, fostering a structured and respectful environment where every student can thrive."
-  },
-  {
-    name: "Mrs. Shahana Begum",
-    photo: "/images/coordinators/shahana-begum.jpg",
-    role: "Middle School Coordinator",
-    classes: "Classes V & VI",
-    qualification: "B.Sc., B.Ed.",
-    experience: "6 years",
-    joined: "2021",
-    bio: "Serving St. Joseph’s High School since 2021 as Middle School Coordinator, Mrs. Shahana Begum brings strong leadership qualities combined with discipline and consistent hard work. Known for managing responsibilities with effortless ease, she provides clear direction while coordinating and guiding fellow teachers."
-  },
-  {
-    name: "Mrs. Tabassum Begum",
-    photo: "/images/coordinators/tabassum-sultana.jpg",
-    role: "Science Teacher & Middle School Coordinator",
-    classes: "Classes VII & VIII",
-    qualification: "B.Com., D.Ed.",
-    experience: "16 years",
-    joined: "2011",
-    bio: "Serving St. Joseph’s High School since 2011, Mrs. Tabassum Begum combines strong observation skills with easy adaptability to new technology. She manages middle school events, fosters friendly teamwork among faculty, and handles stressful situations with calm dedication and efficiency."
-  },
-  {
-    name: "Mrs. Marupaka Jayasree",
-    photo: "/images/coordinators/marupaka-jayasree.jpg",
-    role: "Coordinator & Building In-Charge",
-    classes: "UKG & Class I",
-    qualification: "B.A., B.Ed.",
-    experience: "25 years",
-    joined: "2000",
-    bio: "A pillar of St. Joseph's High School since 2000, Mrs. JayaShree Reddy brings over two decades of spotless, dedicated service to our institution. Known for her unwavering integrity, discipline, and meticulous organization, she oversees the school's admission process and serves as Building In-Charge. Deeply committed to student safety, she personally ensures that every child is handed over safely to their parents at dispersal. Her trustworthiness and steadfast dedication make her an invaluable mentor to both students and staff."
   },
   {
     name: "Mrs. Nakka Geetha",
@@ -63,14 +43,34 @@ const coordinators: Coordinator[] = [
     bio: "Serving St. Joseph’s High School since 1997, Mrs. Geetha is praised for her unquestionable sincerity, accuracy, and tireless dedication. She manages fee collections across classes and supports parents with polite, dependable service, leaving a distinct mark of excellence on her work."
   },
   {
-    name: "Mrs. Jyothi Kumari",
-    photo: "/images/coordinators/jyothi-kumari.jpg",
-    role: "Pre-Primary Coordinator & Building In-Charge",
-    classes: "Nursery & LKG",
+    name: "Mrs. Marupaka Jayasree",
+    photo: "/images/coordinators/marupaka-jayasree.jpg",
+    role: "Coordinator & Building In-Charge",
+    classes: "UKG & Class I",
     qualification: "B.A., B.Ed.",
-    experience: "36 years",
-    joined: "1992",
-    bio: "As our senior-most educator, Mrs. Jyothi Kumari has been a pillar of St. Joseph’s High School since 1992, dedicating over three decades of service to the institution. Serving as the Pre-Primary Coordinator and Building In-Charge, she oversees our youngest learners in Nursery and LKG.\n\nKnown for her remarkable regularity, punctuality, and calm demeanor, Mrs. Jyothi Kumari creates a gentle, welcoming space that helps innocent toddlers adjust smoothly to their first school environment. She approaches every parent and student query with immense patience, making her a deeply trusted mentor to families and colleagues alike."
+    experience: "25 years",
+    joined: "2000",
+    bio: "A pillar of St. Joseph's High School since 2000, Mrs. JayaShree Reddy brings over two decades of spotless, dedicated service to our institution. Known for her unwavering integrity, discipline, and meticulous organization, she oversees the school's admission process and serves as Building In-Charge. Deeply committed to student safety, she personally ensures that every child is handed over safely to their parents at dispersal. Her trustworthiness and steadfast dedication make her an invaluable mentor to both students and staff."
+  },
+  {
+    name: "Mrs. Tabassum Begum",
+    photo: "/images/coordinators/tabassum-sultana.jpg",
+    role: "Science Teacher & Middle School Coordinator",
+    classes: "Classes VII & VIII",
+    qualification: "B.Com., D.Ed.",
+    experience: "16 years",
+    joined: "2011",
+    bio: "Serving St. Joseph’s High School since 2011, Mrs. Tabassum Begum combines strong observation skills with easy adaptability to new technology. She manages middle school events, fosters friendly teamwork among faculty, and handles stressful situations with calm dedication and efficiency."
+  },
+  {
+    name: "Mrs. Shahana Begum",
+    photo: "/images/coordinators/shahana-begum.jpg",
+    role: "Middle School Coordinator",
+    classes: "Classes V & VI",
+    qualification: "B.Sc., B.Ed.",
+    experience: "6 years",
+    joined: "2021",
+    bio: "Serving St. Joseph’s High School since 2021 as Middle School Coordinator, Mrs. Shahana Begum brings strong leadership qualities combined with discipline and consistent hard work. Known for managing responsibilities with effortless ease, she provides clear direction while coordinating and guiding fellow teachers."
   },
   {
     name: "Mrs. Sameena Begum",
