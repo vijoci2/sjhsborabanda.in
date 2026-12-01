@@ -32,14 +32,14 @@ const coordinators: Coordinator[] = [
     bio: "A floor coordinator linking teachers, students and parents, supporting a disciplined and supportive learning environment."
   },
   {
-    name: "Tabassum Sultana",
+    name: "Mrs. Tabassum Begum",
     photo: "/images/coordinators/tabassum-sultana.jpg",
-    role: "Coordinator",
+    role: "Science Teacher & Middle School Coordinator",
     classes: "Classes VII & VIII",
     qualification: "B.Com., D.Ed.",
     experience: "16 years",
     joined: "2011",
-    bio: "Experienced in teaching, classroom management and academic activities, supporting a positive environment through teamwork, communication and student-centred teaching."
+    bio: "Serving St. Joseph’s High School since 2011, Mrs. Tabassum Begum combines strong observation skills with easy adaptability to new technology. She manages middle school events, fosters friendly teamwork among faculty, and handles stressful situations with calm dedication and efficiency."
   },
   {
     name: "Marupaka Jayasree",
