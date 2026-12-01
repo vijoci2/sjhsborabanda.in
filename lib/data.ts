@@ -301,6 +301,7 @@ export const historyTimeline = [
 export const leadershipTeam = [
   {
     name: "Maram Vijaya Prasad",
+    qualification: "M.Sc., B.Ed.",
     role: "Correspondent",
     phone: "+91 94406 68430",
     image: "/images/correspondent.jpg",
@@ -318,6 +319,7 @@ export const leadershipTeam = [
   },
   {
     name: "Kakumanu Nirmala Mary",
+    qualification: "B.Sc., B.Ed.",
     role: "Principal",
     phone: "+91 99851 81299",
     image: "/images/principal.jpg",
@@ -326,6 +328,7 @@ export const leadershipTeam = [
   },
   {
     name: "Maram Vijoci Dev",
+    qualification: "B.Tech., B.Ed.",
     role: "Director",
     phone: "+91 97014 13350",
     image: "/images/director.jpg",
