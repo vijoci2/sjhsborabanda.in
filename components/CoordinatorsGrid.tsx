@@ -64,9 +64,9 @@ export function CoordinatorsGrid() {
           {coordinators.map((coordinator) => (
             <article key={coordinator.name} className="leadership-card">
               {coordinator.photo ? (
-                <SmartImage src={coordinator.photo} alt={coordinator.name} fallbackLabel="Coordinator" className="aspect-[4/5] w-full bg-mist object-contain" />
+                <SmartImage src={coordinator.photo} alt={coordinator.name} fallbackLabel="Coordinator" className="mx-auto mt-5 h-[140px] w-[112px] flex-none rounded-md bg-mist object-contain" />
               ) : (
-                <div className="aspect-[4/5] w-full flex items-center justify-center bg-mist text-navy" aria-hidden="true">
+                <div className="mx-auto mt-5 h-[140px] w-[112px] flex flex-none items-center justify-center rounded-md bg-mist text-navy" aria-hidden="true">
                   <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     <circle cx="32" cy="22" r="11" /><path d="M12 54c1-12 8-18 20-18s19 6 20 18" />
                   </svg>
