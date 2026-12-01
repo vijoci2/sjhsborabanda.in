@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { PublicSiteAnalytics } from "@/components/PublicSiteAnalytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sjhsborabanda.in"),
@@ -47,6 +48,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <PublicSiteAnalytics />
       </body>
     </html>
   );
