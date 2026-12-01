@@ -38,7 +38,7 @@ export default function AboutPage() {
         </div>
       </section>
       <SchoolCampuses />
-      <section className="section-y bg-white">
+      <section className="section-y bg-white" id="heritage">
         <div className="site-container grid gap-10 md:grid-cols-2">
           <div>
             <p className="eyebrow">Our heritage</p>
@@ -50,6 +50,11 @@ export default function AboutPage() {
             <p className="eyebrow">Our foundation</p>
             <h2 className="mt-3 text-3xl font-bold text-navy">Discipline, Integrity, Accountability</h2>
             <p className="mt-5 leading-8 text-slate-600">{homeCopy.founding}</p>
+            <div className="mt-8 border-t border-slate-200 pt-6">
+              <h3 className="text-2xl font-bold text-navy">Late Sri Kakumanu Innaiah</h3>
+              <p className="mt-2 text-sm font-semibold leading-6 text-navy">Director, St. Joseph’s Educational Trust (1992–2012)</p>
+              <p className="mt-4 leading-8 text-slate-600">A former Union Bank Manager whose belief in education as the true catalyst for social change led him to support the establishment of St. Joseph’s High School in 1992. Providing vital financial backing and inspiring the next generation, he helped the institution uplift and educate the community of Habeeb Fatima Nagar.</p>
+            </div>
           </div>
         </div>
       </section>

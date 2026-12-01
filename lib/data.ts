@@ -72,7 +72,7 @@ export const homeCopy = {
     "Shri Maram Joji firmly believed that education is the ultimate source of empowerment. He championed the philosophy that knowledge is the true engine of human capability, equity, and progress.",
   foundingTitle: "Founding Administrative Framework",
   founding:
-    "While our present leadership guides us into the future, we remain deeply rooted in our foundations. The strong administrative framework of our institution was meticulously structured by our founding director, Mr. Kakumanu Innaiah, Retired Bank Manager, Union Bank of India, setting a lifelong benchmark of discipline, financial integrity, and accountability that we practice to this day."
+    "While our present leadership guides us into the future, we remain deeply rooted in our foundations. The strong administrative framework of our institution was meticulously structured by our former director, Late Sri Kakumanu Innaiah, Retired Bank Manager, Union Bank of India, setting a lifelong benchmark of discipline, financial integrity, and accountability that we practice to this day."
 };
 
 export const aboutCards = [
@@ -288,7 +288,7 @@ export const historyTimeline = [
     year: "Founding Years",
     title: "Administrative Framework Built",
     description:
-      "Founding director Mr. Kakumanu Innaiah, Retired Bank Manager, Union Bank of India, structured a disciplined and accountable administrative foundation."
+      "Former director Late Sri Kakumanu Innaiah, Retired Bank Manager, Union Bank of India, structured a disciplined and accountable administrative foundation."
   },
   {
     year: "Today",
