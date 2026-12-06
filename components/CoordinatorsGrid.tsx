@@ -19,7 +19,7 @@ const coordinators: Coordinator[] = [
     role: "Pre-Primary Coordinator & Building In-Charge",
     classes: "Nursery & LKG",
     qualification: "B.A., B.Ed.",
-    experience: "36 years",
+    experience: "34 years",
     joined: "1992",
     bio: "As our senior-most educator, Mrs. Jyothi Kumari has been a pillar of St. Joseph’s High School since 1992, dedicating over three decades of service to the institution. Serving as the Pre-Primary Coordinator and Building In-Charge, she oversees our youngest learners in Nursery and LKG.\n\nKnown for her remarkable regularity, punctuality, and calm demeanor, Mrs. Jyothi Kumari creates a gentle, welcoming space that helps innocent toddlers adjust smoothly to their first school environment. She approaches every parent and student query with immense patience, making her a deeply trusted mentor to families and colleagues alike."
   },
