@@ -150,7 +150,7 @@ export const chooseItems = [
 export const academicLevels = [
   {
     title: "Nursery & Primary",
-    image: "/images/gallery/students-learning.jpg",
+    image: "/images/gallery/gallery-1.jpg",
     description:
       "A warm foundation program with language, numeracy, motor skills, storytelling, activity learning, and joyful classroom routines.",
     points: ["Foundational literacy", "Activity-based learning", "Careful classroom support"]
