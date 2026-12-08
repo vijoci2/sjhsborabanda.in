@@ -318,15 +318,6 @@ export const leadershipTeam = [
       "As Principal, Kakumanu Nirmala Mary guides the school's academic operations, classroom standards, faculty coordination, and disciplined learning environment."
   },
   {
-    name: "Kakumanu Swarna Ravali",
-    qualification: "B.Sc., B.Ed.",
-    role: "Vice Principal",
-    phone: "+91 99480 30806",
-    image: "/images/vice-principal.jpg",
-    bio:
-      "As Vice Principal, Kakumanu Swarna Ravali supports daily academic discipline, classroom coordination, student care, and parent communication with a steady focus on meaningful learning."
-  },
-  {
     name: "Maram Vijoci Dev",
     qualification: "B.Tech., B.Ed.",
     role: "Director",
@@ -334,6 +325,15 @@ export const leadershipTeam = [
     image: "/images/director.jpg",
     bio:
       "As Director, Maram Vijoci Dev bridges modern technology with traditional educational values and steers the school's long-term vision, digital learning, and innovation."
+  },
+  {
+    name: "Kakumanu Swarna Ravali",
+    qualification: "B.Sc., B.Ed.",
+    role: "Vice Principal",
+    phone: "+91 99480 30806",
+    image: "/images/vice-principal.jpg",
+    bio:
+      "As Vice Principal, Kakumanu Swarna Ravali supports daily academic discipline, classroom coordination, student care, and parent communication with a steady focus on meaningful learning."
   }
 ];
 
