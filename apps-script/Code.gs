@@ -1000,16 +1000,12 @@ function deleteAlbum(payload) {
   if (!album) {
     return jsonError("Album not found.", "NOT_FOUND");
   }
-  var photos = getStoredAlbumPhotoRows(albumId);
-  photos.forEach(function (photo) {
-    trashFileSafely(photo.DRIVE_FILE_ID, [album.ALBUM_FOLDER_ID]);
-    deleteRowById("GALLERY_PHOTOS", "PHOTO_ID", photo.PHOTO_ID);
-  });
-  trashFolderSafely(album.ALBUM_FOLDER_ID, getRequiredProperty("GALLERY_FOLDER_ID"));
+  // Remove website records only; shared Drive originals must remain untouched.
+  deleteRowById("GALLERY_PHOTOS", "ALBUM_ID", albumId);
   deleteRowById("GALLERY_ALBUMS", "ALBUM_ID", albumId);
   clearPublicCache();
   logActivity(session.user.USER_ID, "ALBUM_DELETED", "ALBUM", albumId, album.TITLE);
-  return jsonSuccess("Album and photographs deleted.");
+  return jsonSuccess("Album removed from the website. Original Drive photos were kept.");
 }
 
 function getActivityLog(payload) {
