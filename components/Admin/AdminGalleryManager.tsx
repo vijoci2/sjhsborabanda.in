@@ -11,14 +11,22 @@ export function AdminGalleryManager() {
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("Loading albums...");
   const [savingId, setSavingId] = useState("");
+  const [loading, setLoading] = useState(true);
 
   async function loadAlbums() {
+    setLoading(true);
+    try {
     const response = await cmsApi.getAllAlbums();
     if (response.success) {
       setAlbums(response.data?.albums ?? []);
       setMessage("");
     } else {
       setMessage(response.message);
+    }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to load albums. Please retry.");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -44,15 +52,27 @@ export function AdminGalleryManager() {
     label: string,
     action: () => Promise<{ success: boolean; message: string }>
   ) {
-    if (!window.confirm(`${label} this album?`)) {
+    if (savingId || !window.confirm(label === "Delete" ? "Remove this album from the website? Original Drive photos will be kept. This cannot be undone." : `${label} this album?`)) {
       return;
     }
 
     setSavingId(albumId);
+    setMessage("");
+    try {
     const response = await action();
     setMessage(response.message);
-    setSavingId("");
-    await loadAlbums();
+    if (response.success) {
+      setAlbums((current) => label === "Delete"
+        ? current.filter((album) => album.ALBUM_ID !== albumId)
+        : current.map((album) => album.ALBUM_ID === albumId
+          ? { ...album, STATUS: label === "Publish" ? "PUBLISHED" : "DRAFT" }
+          : album));
+    }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "The action failed. Please retry.");
+    } finally {
+      setSavingId("");
+    }
   }
 
   return (
@@ -64,8 +84,7 @@ export function AdminGalleryManager() {
           </p>
           <h2 className="mt-2 text-3xl font-bold text-navy">Albums</h2>
           <p className="mt-2 max-w-2xl leading-7 text-slate-600">
-            Create albums, upload photographs, edit captions, and choose cover
-            photos for the public gallery.
+            Manage albums and shared photo links for the public gallery.
           </p>
         </div>
         <Link
@@ -78,15 +97,19 @@ export function AdminGalleryManager() {
 
       <div className="rounded-lg bg-white p-5 shadow-sm">
         <input
+          aria-label="Search albums"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search albums"
           className="focus-ring w-full rounded-md border border-slate-200 px-3 py-3"
         />
+        <button type="button" onClick={loadAlbums} disabled={loading || !!savingId} className="focus-ring mt-3 rounded-md border border-slate-300 px-3 py-2 text-sm font-bold text-navy disabled:opacity-50">
+          {loading ? "Refreshing..." : "Refresh albums"}
+        </button>
       </div>
 
       {message ? (
-        <div className="rounded-lg border border-gold/30 bg-gold/10 p-4 text-sm text-navy">
+        <div role="status" aria-live="polite" className="rounded-lg border border-gold/30 bg-gold/10 p-4 text-sm text-navy">
           {message}
         </div>
       ) : null}
@@ -135,7 +158,7 @@ export function AdminGalleryManager() {
                 {album.STATUS === "PUBLISHED" ? (
                   <button
                     type="button"
-                    disabled={savingId === album.ALBUM_ID}
+                    disabled={!!savingId || loading}
                     onClick={() =>
                       runAction(album.ALBUM_ID, "Unpublish", () =>
                         cmsApi.unpublishAlbum(album.ALBUM_ID)
@@ -148,7 +171,7 @@ export function AdminGalleryManager() {
                 ) : (
                   <button
                     type="button"
-                    disabled={savingId === album.ALBUM_ID}
+                    disabled={!!savingId || loading}
                     onClick={() =>
                       runAction(album.ALBUM_ID, "Publish", () =>
                         cmsApi.publishAlbum(album.ALBUM_ID)
@@ -161,25 +184,26 @@ export function AdminGalleryManager() {
                 )}
                 <button
                   type="button"
-                  disabled={savingId === album.ALBUM_ID}
+                  disabled={!!savingId || loading}
                   onClick={() =>
-                    runAction(album.ALBUM_ID, "Delete album and all photographs", () =>
+                    runAction(album.ALBUM_ID, "Delete", () =>
                       cmsApi.deleteAlbum(album.ALBUM_ID)
                     )
                   }
                   className="focus-ring rounded-md border border-red-200 px-3 py-2 text-sm font-bold text-red-700"
                 >
-                  Delete
+                  {savingId === album.ALBUM_ID ? "Working..." : "Delete"}
                 </button>
               </div>
             </article>
           ))
         ) : (
           <div className="rounded-lg bg-white p-6 text-center text-slate-600 shadow-sm">
-            No gallery albums yet.
+            {loading ? "Loading albums..." : query.trim() ? "No albums match your search." : "No gallery albums yet."}
           </div>
         )}
       </div>
     </div>
   );
 }
+
