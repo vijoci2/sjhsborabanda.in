@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cmsApi } from "@/lib/appsScriptApi";
 import {
   fallbackAlbums,
@@ -83,51 +83,109 @@ export function PublicGalleryAlbums() {
   );
 }
 
+const PAGE_SIZE = 24;
+type Batch = { photos: GalleryPhoto[]; meta: PhotoPage | null };
+
+function localPages(photos: GalleryPhoto[]): Batch[] {
+  const sorted = photos.slice().sort((a, b) => Number(a.DISPLAY_ORDER) - Number(b.DISPLAY_ORDER));
+  const pages: Batch[] = [];
+  for (let offset = 0; offset < sorted.length; offset += PAGE_SIZE) {
+    const batch = sorted.slice(offset, offset + PAGE_SIZE);
+    const nextOffset = offset + batch.length;
+    pages.push({
+      photos: batch,
+      meta: { offset, pageSize: PAGE_SIZE, nextOffset, totalCount: sorted.length, hasMore: nextOffset < sorted.length }
+    });
+  }
+  return pages.length ? pages : [{ photos: [], meta: null }];
+}
+
 export function PublicGalleryAlbumDetail({ slug }: { slug: string }) {
+  return <AlbumPhotoGallery key={slug} slug={slug} />;
+}
+
+function AlbumPhotoGallery({ slug }: { slug: string }) {
   const fallbackAlbum = fallbackAlbums.find((album) => album.SLUG === slug);
   const [album, setAlbum] = useState<GalleryAlbum | null>(fallbackAlbum ?? null);
-  const [photos, setPhotos] = useState<GalleryPhoto[]>(
-    fallbackAlbum ? fallbackGalleryPhotos : []
+  const [pages, setPages] = useState<Batch[]>(() =>
+    localPages(fallbackAlbum ? fallbackGalleryPhotos : [])
   );
-  const [photoPage, setPhotoPage] = useState<PhotoPage | null>(null);
+  const [pageIndex, setPageIndex] = useState(0);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [navigationError, setNavigationError] = useState("");
   const [message, setMessage] = useState(fallbackAlbum ? "" : "Loading album...");
+  const photosHeading = useRef<HTMLHeadingElement>(null);
+  const shouldFocus = useRef(false);
+  const { photos, meta: photoPage } = pages[pageIndex] ?? pages[0];
+  const canGoNext = pageIndex + 1 < pages.length || Boolean(photoPage?.hasMore);
 
   useEffect(() => {
-    cmsApi.getAlbumBySlug(slug).then((response) => {
-      if (response.success && response.data?.album) {
-        setAlbum(response.data.album);
-        setPhotos(response.data.photos ?? []);
-        setPhotoPage(response.data.photoPage ?? null);
+    let cancelled = false;
+    cmsApi.getAlbumBySlug(slug, { pageSize: PAGE_SIZE }).then((response) => {
+      if (cancelled) return;
+      const data = response.data;
+      if (response.success && data?.album) {
+        const firstPhotos = data.photos ?? [];
+        setAlbum(data.album);
+        setPageIndex(0);
+        setPages(data.photoPage
+          ? [{ photos: firstPhotos, meta: data.photoPage }]
+          : localPages(firstPhotos));
+        setActiveIndex(null);
         setMessage("");
       } else if (!fallbackAlbum) {
         setMessage(response.message);
       }
     });
+    return () => { cancelled = true; };
   }, [fallbackAlbum, slug]);
 
-  async function loadMorePhotos() {
-    if (!album || !photoPage?.hasMore || loadingMore) {
+  useEffect(() => {
+    if (!shouldFocus.current) return;
+    shouldFocus.current = false;
+    photosHeading.current?.focus({ preventScroll: true });
+    photosHeading.current?.scrollIntoView({ block: "start" });
+  }, [pageIndex]);
+
+  function showPage(index: number) {
+    setNavigationError("");
+    setActiveIndex(null);
+    shouldFocus.current = true;
+    setPageIndex(index);
+  }
+
+  async function nextPage() {
+    if (!album || !canGoNext || loadingMore) return;
+    if (pageIndex + 1 < pages.length) {
+      showPage(pageIndex + 1);
       return;
     }
+    if (!photoPage?.hasMore) return;
 
+    setNavigationError("");
     setLoadingMore(true);
-    const response = await cmsApi.getAlbumPhotos(album.ALBUM_ID, {
-      offset: photoPage.nextOffset,
-      pageSize: photoPage.pageSize
-    });
-    if (response.success) {
-      setPhotos((currentPhotos) => [
-        ...currentPhotos,
-        ...(response.data?.photos ?? [])
-      ]);
-      setPhotoPage(response.data?.photoPage ?? null);
-      setMessage("");
-    } else {
-      setMessage(response.message);
+    try {
+      const response = await cmsApi.getAlbumPhotos(album.ALBUM_ID, {
+        offset: photoPage.nextOffset,
+        pageSize: photoPage.pageSize
+      });
+      const batch = response.data?.photos ?? [];
+      if (!response.success || !batch.length) {
+        setNavigationError("The next set of photos couldn’t be loaded. Please try again.");
+        return;
+      }
+      const next = response.data?.photoPage;
+      setPages((current) => [...current, {
+        photos: batch,
+        meta: next && next.nextOffset > photoPage.nextOffset ? next : null
+      }]);
+      showPage(pageIndex + 1);
+    } catch {
+      setNavigationError("The next set of photos couldn’t be loaded. Please try again.");
+    } finally {
+      setLoadingMore(false);
     }
-    setLoadingMore(false);
   }
 
   useEffect(() => {
@@ -179,7 +237,7 @@ export function PublicGalleryAlbumDetail({ slug }: { slug: string }) {
         <h1 className="mt-3 text-4xl font-bold text-navy">{album.TITLE}</h1>
         <p className="mt-3 text-slate-600">{album.LOCATION}</p>
         <p className="mt-5 leading-8 text-slate-700">{album.DESCRIPTION}</p>
-        {album.DRIVE_FOLDER_URL ? (
+        {!orderedPhotos.length && album.DRIVE_FOLDER_URL ? (
           <a
             href={album.DRIVE_FOLDER_URL}
             target="_blank"
@@ -193,7 +251,17 @@ export function PublicGalleryAlbumDetail({ slug }: { slug: string }) {
 
       {orderedPhotos.length ? (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <h2 ref={photosHeading} tabIndex={-1} className="scroll-mt-28 text-xl font-bold text-navy">
+              Album Photos
+            </h2>
+            <p aria-live="polite" className="mt-1 text-sm text-slate-600">
+              Page {pageIndex + 1}{photoPage && photoPage.totalCount > 0
+                ? ` · Photos ${photoPage.offset + 1}–${photoPage.offset + orderedPhotos.length} of ${photoPage.totalCount}`
+                : ""}
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy={loadingMore}>
             {orderedPhotos.map((photo, index) => (
               <button
                 key={photo.PHOTO_ID}
@@ -213,22 +281,40 @@ export function PublicGalleryAlbumDetail({ slug }: { slug: string }) {
               </button>
             ))}
           </div>
-          {photoPage ? (
-            <div className="flex flex-col items-center gap-3">
-              <p className="text-sm font-semibold text-slate-500">
-                Showing {orderedPhotos.length} of {photoPage.totalCount} photos
-              </p>
-              {photoPage.hasMore ? (
-                <button
-                  type="button"
-                  disabled={loadingMore}
-                  onClick={loadMorePhotos}
-                  className="focus-ring rounded-md bg-navy px-5 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white disabled:opacity-60"
-                >
-                  {loadingMore ? "Loading..." : "Load More Photos"}
-                </button>
+          {pageIndex > 0 || canGoNext ? (
+            <nav aria-label="Album photo pages" className="mx-auto grid w-full max-w-lg gap-3">
+              {navigationError ? (
+                <p role="alert" className="text-center text-sm text-slate-700">{navigationError}</p>
               ) : null}
-            </div>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {pageIndex > 0 ? (
+                  <button
+                    type="button"
+                    disabled={loadingMore}
+                    onClick={() => showPage(pageIndex - 1)}
+                    className="focus-ring min-h-12 rounded-md border border-navy bg-white px-5 py-2 text-sm font-bold text-navy disabled:opacity-60"
+                  >
+                    Previous Page
+                  </button>
+                ) : null}
+                {canGoNext ? (
+                  <button
+                    type="button"
+                    disabled={loadingMore}
+                    onClick={nextPage}
+                    className="focus-ring min-h-12 rounded-md bg-navy px-5 py-2 text-sm font-bold text-white disabled:opacity-60"
+                  >
+                    {loadingMore ? "Loading photos…" : "Next Page"}
+                  </button>
+                ) : null}
+              </div>
+            </nav>
+          ) : null}
+          {album.DRIVE_FOLDER_URL ? (
+            <a href={album.DRIVE_FOLDER_URL} target="_blank" rel="noreferrer"
+              className="focus-ring mx-auto text-sm font-semibold text-navy underline underline-offset-4">
+              Open Original Shared Album
+            </a>
           ) : null}
         </>
       ) : album.DRIVE_FOLDER_URL ? (
