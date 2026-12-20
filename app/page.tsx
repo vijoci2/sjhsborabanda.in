@@ -50,7 +50,10 @@ export default function Home() {
         <div className="site-container">
           <div className="section-heading">
             <div><p className="eyebrow">People behind our school</p><h2>Our Leadership Team</h2></div>
-            <Link href="/about#leadership" className="button-secondary">Meet our team</Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/about#leadership" className="button-secondary">Meet our leaders</Link>
+              <Link href="/about#staff" className="button-secondary">Teachers and staff</Link>
+            </div>
           </div>
           <LeadershipGrid />
         </div>
