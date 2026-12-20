@@ -15,9 +15,11 @@ export default function TeachersPage() {
       </section>
       <section aria-label="Teachers and staff" className="section-y bg-white">
         <div className="site-container">
-          <p className="max-w-3xl leading-8 text-slate-600">
-            It takes courage to read aloud for the first time or explain a project to visitors at our Maths Fair. At St. Joseph’s, our teachers give children time to practise, ask questions and try again. From Nursery to Class X, our support staff work alongside teachers to keep the school day running smoothly.
-          </p>
+          <div className="max-w-3xl space-y-4 leading-8 text-slate-600">
+            <p>Some of our longest-serving teachers have been with St. Joseph’s High School for about 25 years. Others have given 10, 11 or 15 years of service. Year after year, they have helped children settle into school, kept track of their progress and given extra time to those who needed it. Their patience and care have helped shape generations of students.</p>
+            <p>Our teachers care about how children grow, not just how they score. They explain a difficult idea again, encourage students to ask questions and help them find the confidence to try after a setback. Alongside academics, they make room for sports, creative work and teamwork. They teach honesty, kindness, respect and responsibility through the choices students make every day, helping them grow into thoughtful, responsible citizens.</p>
+            <p>Some of our former students have gone on to become doctors and engineers, and many have built careers in other fields. The encouragement, study habits and confidence they gained at school helped lay the foundation for those achievements. We are grateful to the teachers whose steady work made a difference in so many lives.</p>
+          </div>
           <StaffPhotoGallery />
         </div>
       </section>
