@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 
 const photos = [
   { src: "/images/staff/teachers-and-staff-1-medium.webp", height: 655, caption: "Primary School Staff", alt: "St. Joseph’s teachers, staff and school leaders gathered in three rows" },
-  { src: "/images/staff/teachers-and-staff-2-retouched.webp", height: 738, caption: "High School Staff", alt: "St. Joseph’s teachers, staff and school leaders gathered in four rows" }
+  { src: "/images/staff/teachers-and-staff-2-medium.webp", height: 738, caption: "High School Staff", alt: "St. Joseph’s teachers, staff and school leaders gathered in four rows" }
 ];
 
 export function StaffPhotoGallery() {
