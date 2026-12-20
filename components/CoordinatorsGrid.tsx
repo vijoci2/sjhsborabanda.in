@@ -86,12 +86,7 @@ export function CoordinatorsGrid() {
   return (
     <section className="section-y border-b border-slate-200 bg-white" aria-labelledby="coordinators-heading">
       <div className="site-container">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Meet our team</p>
-            <h2 id="coordinators-heading">Our Coordinators</h2>
-          </div>
-        </div>
+        <h2 id="coordinators-heading" className="sr-only">Coordinator profiles</h2>
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {coordinators.map((coordinator) => (
             <article key={coordinator.name} className="leadership-card">

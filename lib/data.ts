@@ -47,6 +47,8 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Leadership", href: "/about#leadership" },
+  { label: "Our Coordinators", href: "/coordinators" },
+  { label: "Our Teachers", href: "/teachers" },
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Admissions", href: "/admissions" },

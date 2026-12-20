@@ -52,7 +52,8 @@ export default function Home() {
             <div><p className="eyebrow">People behind our school</p><h2>Our Leadership Team</h2></div>
             <div className="flex flex-wrap gap-3">
               <Link href="/about#leadership" className="button-secondary">Meet our leaders</Link>
-              <Link href="/about#staff" className="button-secondary">Teachers and staff</Link>
+              <Link href="/coordinators" className="button-secondary">Our Coordinators</Link>
+              <Link href="/teachers" className="button-secondary">Our Teachers</Link>
             </div>
           </div>
           <LeadershipGrid />

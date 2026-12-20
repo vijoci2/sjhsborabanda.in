@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CoordinatorsGrid } from "@/components/CoordinatorsGrid";
+import Link from "next/link";
 import { LeadershipGrid } from "@/components/LeadershipGrid";
 import { SchoolCampuses } from "@/components/SchoolCampuses";
 import { SmartImage } from "@/components/UI/SmartImage";
@@ -66,35 +66,10 @@ export default function AboutPage() {
           <LeadershipGrid />
         </div>
       </section>
-      <CoordinatorsGrid />
-      <section id="staff" aria-labelledby="staff-heading" className="section-y border-b border-slate-200 bg-mist">
-        <div className="site-container">
-          <p className="eyebrow">Meet our team</p>
-          <h2 id="staff-heading" className="section-headline mt-2">Our Teachers and Staff</h2>
-          <p className="mt-5 max-w-4xl leading-8 text-slate-600">
-            It takes courage to read aloud for the first time or explain a project to visitors at our Maths Fair. At St. Joseph’s, our teachers give children time to practise, ask questions and try again. From Nursery to Class X, our coordinators and office staff work alongside teachers to keep families involved in each Josephite’s progress.
-          </p>
-          <div className="mt-8 grid gap-6">
-            {[
-              { src: "/images/staff/teachers-and-staff-1.webp", height: 655, alt: "St. Joseph’s teachers and school leaders gathered in three rows in the school hall" },
-              { src: "/images/staff/teachers-and-staff-2.webp", height: 738, alt: "A second group of teachers and staff with the school leadership in four rows" }
-            ].map((photo, index) => (
-              <a key={photo.src} href={photo.src} className="focus-ring group block rounded-lg">
-                <Image src={photo.src} alt={photo.alt} width={1536} height={photo.height} unoptimized className="h-auto w-full rounded-lg" />
-                <span className="mt-2 flex items-center justify-between gap-3 text-sm">
-                  <span className="text-slate-600">Staff photo {index + 1} of 2</span>
-                  <span className="inline-flex items-center gap-2 font-semibold text-navy group-hover:underline">
-                    View full size
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7" />
-                    </svg>
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <nav id="staff" aria-label="Explore our school team" className="site-container flex flex-wrap gap-3 py-8">
+        <Link href="/coordinators" className="button-secondary">Our Coordinators</Link>
+        <Link href="/teachers" className="button-secondary">Our Teachers</Link>
+      </nav>
       <section className="section-y bg-white">
         <div className="site-container">
           <div className="section-heading"><div><p className="eyebrow">Beyond the classroom</p><h2>Space to Learn, Play, and Belong</h2></div></div>

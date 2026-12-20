@@ -52,7 +52,7 @@ export function Header() {
             <span className="mt-1 block text-xs text-slate-500">Borabanda, Hyderabad</span>
           </span>
         </Link>
-        <nav aria-label="Primary navigation" className="hidden shrink-0 items-center gap-1 xl:flex">
+        <nav aria-label="Primary navigation" className="hidden shrink-0 items-center gap-1 2xl:flex">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => navigate(link.href)} aria-current={isActive(link.href) ? "page" : undefined}
               className={"focus-ring rounded px-3 py-3 text-sm font-semibold transition " + (isActive(link.href) ? "bg-mist text-navy" : "text-slate-600 hover:bg-mist hover:text-navy")}>
@@ -60,9 +60,9 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hidden shrink-0 xl:block"><Link href="/admissions" className="button-primary">Enquiry</Link></div>
+        <div className="hidden shrink-0 2xl:block"><Link href="/admissions" className="button-primary">Enquiry</Link></div>
         <button id="navigation-toggle" type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-controls="mobile-navigation" aria-expanded={open} onClick={() => setOpen((value) => !value)}
-          className="focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 hover:bg-mist xl:hidden">
+          className="focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 hover:bg-mist 2xl:hidden">
           <span className="relative block h-4 w-5" aria-hidden="true">
             <span className={"absolute left-0 top-0 h-0.5 w-5 bg-current transition " + (open ? "translate-y-[7px] rotate-45" : "")} />
             <span className={"absolute left-0 top-[7px] h-0.5 w-5 bg-current transition " + (open ? "opacity-0" : "")} />
@@ -71,7 +71,7 @@ export function Header() {
         </button>
       </div>
       {open ? (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="site-container grid max-h-[calc(100dvh-80px)] gap-1 overflow-y-auto border-t border-slate-200 py-4 xl:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="site-container grid max-h-[calc(100dvh-80px)] gap-1 overflow-y-auto border-t border-slate-200 py-4 2xl:hidden">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => navigate(link.href)} aria-current={isActive(link.href) ? "page" : undefined}
               className={"focus-ring rounded px-3 py-3 text-sm font-semibold " + (isActive(link.href) ? "bg-mist" : "text-slate-600 hover:bg-mist")}>{link.label}</Link>
