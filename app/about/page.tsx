@@ -68,7 +68,7 @@ export default function AboutPage() {
       </section>
       <nav id="staff" aria-label="Explore our school team" className="site-container flex flex-wrap gap-3 py-8">
         <Link href="/coordinators" className="button-secondary">Our Coordinators</Link>
-        <Link href="/teachers" className="button-secondary">Our Teachers</Link>
+        <Link href="/staff" className="button-secondary">Our Staff</Link>
       </nav>
       <section className="section-y bg-white">
         <div className="site-container">

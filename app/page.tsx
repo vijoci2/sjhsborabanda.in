@@ -53,7 +53,7 @@ export default function Home() {
             <div className="flex flex-wrap gap-3">
               <Link href="/about#leadership" className="button-secondary">Meet our leaders</Link>
               <Link href="/coordinators" className="button-secondary">Our Coordinators</Link>
-              <Link href="/teachers" className="button-secondary">Our Teachers</Link>
+              <Link href="/staff" className="button-secondary">Our Staff</Link>
             </div>
           </div>
           <LeadershipGrid />

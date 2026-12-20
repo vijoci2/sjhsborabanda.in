@@ -18,7 +18,7 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-bold text-gold">Explore</h2>
           <nav aria-label="Footer navigation" className="mt-4 grid gap-3 text-sm text-white/80">
-            {[["About our school", "/about"], ["Our leadership", "/about#leadership"], ["Our Coordinators", "/coordinators"], ["Our Teachers", "/teachers"], ["Academics", "/academics"], ["Facilities", "/facilities"], ["Gallery", "/gallery"], ["News & events", "/events"], ["Admissions", "/admissions"], ["Contact us", "/contact"]].map(([label, href]) => <Link key={href} href={href} className="focus-ring hover:text-gold">{label}</Link>)}
+            {[["About our school", "/about"], ["Our leadership", "/about#leadership"], ["Our Coordinators", "/coordinators"], ["Our Staff", "/staff"], ["Academics", "/academics"], ["Facilities", "/facilities"], ["Gallery", "/gallery"], ["News & events", "/events"], ["Admissions", "/admissions"], ["Contact us", "/contact"]].map(([label, href]) => <Link key={href} href={href} className="focus-ring hover:text-gold">{label}</Link>)}
           </nav>
         </div>
         <div>
