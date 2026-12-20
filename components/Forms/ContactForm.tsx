@@ -3,6 +3,12 @@
 import { FormEvent, useState } from "react";
 import { school } from "@/lib/data";
 
+const admissionsWhatsApp = {
+  name: "Kakumanu Nirmala Mary",
+  phone: "+91 99851 81299",
+  url: "https://wa.me/919985181299"
+};
+
 type ContactFormProps = {
   mode?: "contact" | "admission" | "alumni";
 };
@@ -44,7 +50,7 @@ export function ContactForm({ mode = "contact" }: ContactFormProps) {
     fields.forEach((value, key) => {
       if (typeof value === "string" && value.trim()) lines.push(labels[key] + ": " + value.trim());
     });
-    const whatsapp = new URL(school.whatsapp);
+    const whatsapp = new URL(isAdmission ? admissionsWhatsApp.url : school.whatsapp);
     whatsapp.searchParams.set("text", lines.join("\n"));
     window.open(whatsapp.toString(), "_blank", "noopener,noreferrer");
     setSubmitted(true);
@@ -156,6 +162,13 @@ export function ContactForm({ mode = "contact" }: ContactFormProps) {
           />
         </label>
       </div>
+
+      {isAdmission ? (
+        <p className="mt-6 text-sm leading-6 text-slate-700">
+          Admissions enquiries: <strong>{admissionsWhatsApp.name}, Principal</strong>
+          {" · "}{admissionsWhatsApp.phone}
+        </p>
+      ) : null}
 
       <button
         type="submit"
