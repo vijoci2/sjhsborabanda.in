@@ -17,9 +17,12 @@ function GroupPhoto({ photo, expanded = false }: { photo: StaffPhoto; expanded?:
     <span className="relative block w-full overflow-hidden rounded-lg"
       style={expanded ? { maxWidth: `calc(100cqh * 1920 / ${photo.height})` } : undefined}>
       <Image src={photo.src} alt={photo.alt} width={1920} height={photo.height} unoptimized className="block h-auto w-full" />
-      {/* Keep the background mask relative to the actual photograph, not the viewport. */}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0"
-        style={{ clipPath: photo.background, backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
+      {!expanded && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0"
+          style={{ clipPath: photo.background }}>
+          <span className="absolute inset-0 backdrop-blur-[2px]" />
+        </span>
+      )}
     </span>
   );
 }
