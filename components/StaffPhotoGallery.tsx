@@ -4,14 +4,30 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 const photos = [
-  { src: "/images/staff/teachers-and-staff-1-medium.webp", height: 655, caption: "Primary School Staff", alt: "St. Joseph’s teachers, staff and school leaders gathered in three rows" },
-  { src: "/images/staff/teachers-and-staff-2-medium.webp", height: 738, caption: "High School Staff", alt: "St. Joseph’s teachers, staff and school leaders gathered in four rows" }
+  { src: "/images/staff/primary.webp", height: 902,
+    background: "polygon(0 8.9%, 100% 8.9%, 100% 11%, 91% 12%, 78% 13%, 72% 14%, 66% 12%, 62% 12%, 56% 14%, 50% 15%, 42% 13%, 35% 9.5%, 29% 10%, 22% 10%, 16% 9.2%, 14% 9.2%, 13% 18%, 11% 27%, 8% 40%, 5% 43%, 2% 54%, 0 78%)", caption: "Primary School Staff", alt: "St. Joseph’s teachers, staff and school leaders gathered in three rows" },
+  { src: "/images/staff/high.webp", height: 1004,
+    background: "polygon(0 9%, 100% 9%, 100% 45%, 96% 39%, 91% 29%, 88% 28%, 85% 10%, 76% 10%, 72% 11%, 70% 11%, 48% 10%, 45% 15%, 39% 13%, 32% 12%, 27% 15%, 19% 12%, 16% 14%, 13% 26%, 9% 30%, 6% 47%, 2% 60%, 0 80%)", caption: "High School Staff", alt: "St. Joseph’s teachers, staff and school leaders gathered in four rows" }
 ];
+
+type StaffPhoto = (typeof photos)[number];
+
+function GroupPhoto({ photo, expanded = false }: { photo: StaffPhoto; expanded?: boolean }) {
+  return (
+    <span className="relative block w-full overflow-hidden rounded-lg"
+      style={expanded ? { maxWidth: `calc(100cqh * 1920 / ${photo.height})` } : undefined}>
+      <Image src={photo.src} alt={photo.alt} width={1920} height={photo.height} unoptimized className="block h-auto w-full" />
+      {/* Keep the background mask relative to the actual photograph, not the viewport. */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0"
+        style={{ clipPath: photo.background, backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
+    </span>
+  );
+}
 
 export function StaffPhotoGallery() {
   const viewer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const [selected, setSelected] = useState<(typeof photos)[number] | null>(null);
+  const [selected, setSelected] = useState<StaffPhoto | null>(null);
 
   return (
     <>
@@ -24,7 +40,7 @@ export function StaffPhotoGallery() {
                 setSelected(photo);
                 viewer.current?.showModal();
               }}>
-              <Image src={photo.src} alt={photo.alt} width={1536} height={photo.height} unoptimized className="h-auto w-full rounded-lg" />
+              <GroupPhoto photo={photo} />
             </button>
             <figcaption className="mt-3 text-base font-semibold text-navy">{photo.caption}</figcaption>
           </figure>
@@ -36,8 +52,8 @@ export function StaffPhotoGallery() {
           <div className="flex justify-end p-3">
             <button type="button" className="rounded border border-white/50 px-4 py-2 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" onClick={() => viewer.current?.close()}>Close</button>
           </div>
-          <div className="relative min-h-0 flex-1 pb-3">
-            {selected && <Image src={selected.src} alt={selected.alt} fill sizes="100vw" unoptimized className="object-contain" />}
+          <div className="mb-3 flex min-h-0 flex-1 items-center justify-center" style={{ containerType: "size" }}>
+            {selected && <GroupPhoto photo={selected} expanded />}
           </div>
         </div>
       </dialog>
