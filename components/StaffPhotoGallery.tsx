@@ -17,6 +17,13 @@ function GroupPhoto({ photo, expanded = false }: { photo: StaffPhoto; expanded?:
     <span className="relative block w-full overflow-hidden rounded-lg"
       style={expanded ? { maxWidth: `calc(100cqh * 1920 / ${photo.height})` } : undefined}>
       <Image src={photo.src} alt={photo.alt} width={1920} height={photo.height} unoptimized className="block h-auto w-full" />
+      {photo.src === "/images/staff/primary.webp" && (
+        <span className="absolute inset-x-0 top-0 flex h-[8.85%] items-center justify-center bg-white" style={{ containerType: "inline-size" }}>
+          <span className="whitespace-nowrap font-sans text-[2.65cqw] font-medium leading-none text-[#ed0019]">
+            ST. JOSEPH’S PRIMARY SCHOOL (2026-27) STAFF
+          </span>
+        </span>
+      )}
       {!expanded && (
         <span aria-hidden="true" className="pointer-events-none absolute inset-0"
           style={{ clipPath: photo.background }}>
